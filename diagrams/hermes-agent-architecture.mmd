@@ -1,0 +1,38 @@
+flowchart TD
+    A[User request] --> B[Orchestrator]
+    B --> C{Task classification}
+
+    C --> D1[Generalist profile]
+    C --> D2[Coder profile]
+    C --> D3[Auditor profile]
+    C --> D4[Orchestrator profile]
+    C --> D5[Ops profile]
+    C --> D6[PR Scout profile]
+    C --> D7[Researcher profile]
+
+    B --> M[Memory control]
+    M --> R{Recall enabled?}
+    R -->|On| E[Memory router]
+    R -->|Off| N[No memory injected]
+
+    E --> F1[Append-only JSONL]
+    E --> F2[SQLite FTS5]
+    E --> F3[Semantic retrieval]
+    F2 --> G[RRF / hybrid ranking]
+    F3 --> G
+    G --> H[Context budget]
+    H --> B
+
+    D1 --> I[LLM council / MoA]
+    D2 --> I
+    D3 --> I
+    D4 --> I
+    D5 --> I
+    D6 --> I
+    D7 --> I
+
+    I --> J[Judge / final review]
+    J --> K[Output / report]
+    K --> P{Ingest enabled?}
+    P -->|On| Q[Persist safe metadata / memory]
+    P -->|Off| S[No memory write]

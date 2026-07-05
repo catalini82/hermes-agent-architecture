@@ -1,0 +1,18 @@
+flowchart LR
+    A[New request] --> B[Memory control]
+    B --> C{Recall enabled?}
+    C -->|Off| D[No prior memory injected]
+    C -->|On| E[Memory router]
+    E --> F[Keyword query / FTS5]
+    E --> G[Semantic query]
+    F --> H[Candidate memories]
+    G --> H
+    H --> I[RRF / hybrid ranking]
+    I --> J[Stale/noisy context filter]
+    J --> K[Context budget]
+    K --> L[Agent prompt/context]
+    D --> L
+    L --> M[Output]
+    M --> N{Ingest enabled?}
+    N -->|On| O[Append safe metadata / memory]
+    N -->|Off| P[Do not persist session memory]
